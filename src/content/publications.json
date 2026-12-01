@@ -53,7 +53,7 @@
             ],
             "venue": "Preprint",
             "paper_url": "https://arxiv.org/abs/2606.06538",
-            "code_url": ""
+            "code_url": "https://github.com/zlab-princeton/WorldBench#worldbench-a-challenging-and-visually-diverse-multimodal-reasoning-benchmark"
         },
         {
             "title": "The Geometry of Alignment Collapse: When Fine-Tuning Breaks Safety",
@@ -71,7 +71,7 @@
             ],
             "venue": "NeurIPS 2026",
             "paper_url": "https://arxiv.org/abs/2602.15799",
-            "code_url": ""
+            "code_url": "https://github.com/princeton-peas-lab/geometry-of-alignment"
         },
         {
             "title": "How Do Data Owners Say No? A Case Study of Data Consent Mechanisms in Web-Scraped Vision-Language AI Training Datasets",

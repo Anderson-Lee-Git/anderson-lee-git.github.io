@@ -38,11 +38,12 @@ describe('build output', () => {
 });
 
 describe('navigation', () => {
-    it('marks the current section, including on nested pages', () => {
+    it('marks the current section, including on both About routes', () => {
         const current = (path: string) =>
-            [...page(path).querySelectorAll('nav a[aria-current="page"]')].map(a => a.getAttribute('href'));
+            [...page(path).querySelectorAll('nav a.active[aria-current="page"]')].map(a => a.getAttribute('href'));
         expect(current('publications/index.html')).toEqual(['/publications/', '/publications/']);
-        expect(current('index.html')).toEqual([]);
+        expect(current('index.html')).toEqual(['/about/', '/about/']);
+        expect(current('about/index.html')).toEqual(['/about/', '/about/']);
     });
 });
 

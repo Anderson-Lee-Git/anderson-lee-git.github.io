@@ -6,7 +6,29 @@ import { site } from '../config/site';
 <BaseLayout canonicalPath="/">
     <div class="about">
         <div class="photo-column">
-            <img class="photo" src="/profile.jpg" alt="Profile" />
+            <img class="photo" src="/profile.jpg" alt={site.name} width="3024" height="4032" />
+            <div class="t-body1 contact">
+                <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                        <path d="M14 2v6h6M8 13h8M8 17h8" />
+                    </svg>
+                    <span>Curriculum Vitae</span>
+                </a>
+                <a href={site.scholarUrl} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c0 2 3 4 6 4s6-2 6-4v-5m4-2v7" />
+                    </svg>
+                    <span>Google Scholar</span>
+                </a>
+                <div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m2 6 10 7L22 6" />
+                    </svg>
+                    <span>{site.email}</span>
+                </div>
+            </div>
         </div>
         <div class="bio-column">
             <h1 class="t-h1 name">{site.name}</h1>
@@ -15,59 +37,59 @@ import { site } from '../config/site';
                 I'm a second-year PhD student at Princeton University advised by Professor <a href="https://www.korolova.com/" target="_blank" rel="noopener noreferrer">Aleksandra Korolova</a>. Things that have been on top of my head:
                 <ul>
                     <li>
-                        <b>Data-centric ML</b>: What's the role of data in frontier machine intelligence? How do we
+                        <b>Simulation for Robotics</b>: Do we really need accurate physics and visuals to bridge sim-to-real gap?
+                        What matters in the sim-to-real gap? What role does real2sim play in scaling simulation data? Is world model
+                        really more compute-efficient than accurate contact-rich and deformable simulation?
+                    </li>
+                    <li>
+                        <b>Data-Centric ML</b>: What's the role of data in frontier machine intelligence? How do we
                         curate, synthetically generate, and filter data under a fixed algorithm paradigm?
                     </li>
                     <li>
                         <b>Multimodal Intelligence</b>: What data makes a good demonstration that we can model to hope
-                        for the emergence of intelligence? Is the prediction of next frame an efficient demonstration of
-                        rational decision-making? What role does language play to abstract the multimodal sensing, when
+                        for the emergence of intelligence? What role does language play to abstract the multimodal sensing, when
                         does it help, and when does it not help?
                     </li>
                 </ul>
                 Prior to Princeton, I got my undergraduate degree in Computer Science at University of Washington, advised by
-                Professor <a href="https://jamiemorgenstern.com/#" target="_blank" rel="noopener noreferrer">Jamie Morgenstern</a> and <a href="https://rachelhong.me/" target="_blank" rel="noopener noreferrer">Rachel Hong</a>. I was very
-                fortunate to work with them on <i>evaluating bias mitigation methods with incomplete demographic information setup</i>. I also had an amazing
-                opportunity to work with <a href="https://emazuh.github.io/" target="_blank" rel="noopener noreferrer">Emmanuel Mensah</a> on <i>low-resource audio-visual transformers for wildlife monitoring</i>.
+                Professor <a href="https://jamiemorgenstern.com/#" target="_blank" rel="noopener noreferrer">Jamie Morgenstern</a> and <a href="https://rachelhong.me/" target="_blank" rel="noopener noreferrer">Rachel Hong</a>. I was very fortunate to work with them on <i>evaluating bias mitigation methods with incomplete demographic information setup</i> and <i>auditing large vision-language dataset's consent mechanism</i>. I also had an amazing opportunity to work with <a href="https://emazuh.github.io/" target="_blank" rel="noopener noreferrer">Emmanuel Mensah</a> on <i>low-resource audio-visual transformers for wildlife monitoring</i>, and <a href="https://yanyiwei.github.io/" target="_blank" rel="noopener noreferrer">Yiwei Yang</a> on <i>assessing and improving robustness of MLLMs</i>.
                 <br />
                 <br />
                 Before coming to the United States, I was born and raised in Tainan City, Taiwan 🇹🇼. Outside of school and
                 work, I enjoy playing badminton and guitar.
             </div>
-            <div class="divider"></div>
-            <div class="t-body1 contact">
-                <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">CV</a>
-                <a href={site.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                <span>{site.email}</span>
-            </div>
         </div>
     </div>
+    <section class="news" aria-labelledby="news-heading">
+        <h2 class="t-h3" id="news-heading">News</h2>
+        <ul class="t-body1 news-list" role="list">
+            <li>
+                <time datetime="2026-12">12/2026</time>
+                <span>
+                    The California Privacy Protection Agency
+                    listed <a href="https://arxiv.org/abs/2511.08637" target="_blank" rel="noopener noreferrer"><cite>How Do Data Owners Say No?</cite></a> as one of the sources it
+                    relied on in its <a href="https://privacy.ca.gov/wp-content/uploads/sites/357/2026/11/20261105_06_09_isr.pdf#page=2" target="_blank" rel="noopener noreferrer"><cite>Initial Statement of Reasons: Opt-Out Preference Signals (OOPS)</cite></a>!
+                </span>
+            </li>
+        </ul>
+    </section>
 </BaseLayout>
 
 <style>
     .about {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: 30% minmax(0, 1fr);
+        align-items: start;
         gap: 3rem;
     }
 
-    .photo-column {
-        flex: 0 0 30%;
-        display: flex;
-        justify-content: center;
-    }
-
     .photo {
+        display: block;
         margin-top: 0.5rem;
         width: 100%;
-        max-width: 400px;
+        height: auto;
         border-radius: 1rem;
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .bio-column {
-        flex: 0 0 65%;
     }
 
     .bio ul {
@@ -75,53 +97,89 @@ import { site } from '../config/site';
         margin-top: 0.5rem;
     }
 
-    .divider {
-        margin: 1rem 0;
-        border-top: 2px solid rgba(0, 0, 0, 0.08);
-        width: 100%;
+    .contact {
+        display: grid;
+        justify-items: start;
+        gap: 0.4rem;
+        margin-top: 1rem;
     }
 
-    .contact {
-        line-height: 1.5;
-        margin-top: 0.5rem;
+    .contact > * {
         display: flex;
         align-items: center;
+        gap: 0.5rem;
     }
 
-    /* Vertical rule between items */
-    .contact > :not(:last-child) {
-        position: relative;
-        padding-right: 1rem;
-        margin-right: 1rem;
+    .bio a,
+    .contact a,
+    .news-list a {
+        font-weight: inherit;
     }
 
-    .contact > :not(:last-child)::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        right: 0;
-        transform: translateY(-50%);
-        width: 1px;
-        height: 1.2rem;
-        background-color: rgba(0, 0, 0, 0.2);
+    .contact a:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    .contact svg {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        color: var(--color-text);
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .news {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .news-list {
+        display: grid;
+        gap: 0.65rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .news-list li {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: 1rem;
+        margin: 0;
+    }
+
+    .news-list time {
+        color: var(--color-secondary);
+        font-family: var(--font-heading);
+        font-size: 0.875rem;
+        font-weight: 500;
     }
 
     @media (max-width: 768px) {
         .about {
-            flex-direction: column;
-            align-items: center;
+            grid-template-columns: minmax(0, 1fr);
             gap: 2rem;
         }
 
-        .photo-column,
-        .bio-column {
-            width: 100%;
-            flex: auto;
+        .photo-column {
+            justify-self: center;
+            width: min(100%, 16rem);
         }
 
         .name {
             font-size: 2rem;
             text-align: center;
+        }
+
+        .news-list li {
+            grid-template-columns: 4.5rem minmax(0, 1fr);
+            column-gap: 0.75rem;
         }
     }
 </style>
