@@ -3,7 +3,7 @@ export const site = {
     description: "Anderson Lee's personal website",
     /** Name as it appears in author lists; bolded on the publications page. */
     authorName: 'Chung Peng Lee',
-    email: 'cl6486 [ at ] princeton [ dot ] edu',
+    email: 'cl6486 [at] princeton [dot] edu',
     scholarUrl: 'https://scholar.google.com/citations?hl=en&user=o6UuNqgAAAAJ',
     cvUrl: '/cv.pdf',
 } as const;

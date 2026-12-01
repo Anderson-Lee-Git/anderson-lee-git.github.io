@@ -1,7 +1,7 @@
 ---
 import { isActivePath, navItems, site } from '../config/site';
 
-const { pathname } = Astro.url;
+const pathname = Astro.url.pathname === '/' ? '/about/' : Astro.url.pathname;
 const items = navItems
     .filter(item => import.meta.env.BLOG_ENABLED || !item.path.startsWith('/blog'))
     .map(item => ({ ...item, active: isActivePath(item.path, pathname) }));
