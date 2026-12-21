@@ -24,7 +24,7 @@ const { Content } = await render(post);
 
 <style>
     .post {
-        line-height: 1.6;
+        line-height: 1.45;
     }
 
     .post :global(h1),
@@ -33,14 +33,25 @@ const { Content } = await render(post);
     .post :global(h4),
     .post :global(h5),
     .post :global(h6) {
-        margin-top: 1em;
-        margin-bottom: 0.5em;
+        margin-top: 1.2em;
+        margin-bottom: 0.4em;
         color: var(--color-text);
     }
 
     .post :global(p) {
-        margin-bottom: 1.2em;
+        margin-top: 0;
+        margin-bottom: 0.8em;
         color: var(--color-text);
+    }
+
+    .post :global(li) {
+        margin-bottom: 0.2em;
+    }
+
+    .post :global(ul),
+    .post :global(ol) {
+        margin-top: 0;
+        margin-bottom: 0.8em;
     }
 
     /* Inline code */
