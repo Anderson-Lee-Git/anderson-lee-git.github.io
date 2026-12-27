@@ -9,7 +9,7 @@ import publicationsData from '../src/content/publications.json';
 
 // The public site, as deployed (blog disabled unless blogPublic is true)
 const outDir = join(import.meta.dirname, '..', 'build');
-// The same site built with SHOW_BLOG=true, for testing the blog itself
+// The same site built with SHOW_BLOG=true and SHOW_DRAFTS=true, for testing the blog itself
 const blogOutDir = join(import.meta.dirname, '..', '.build-with-blog');
 
 const read = (path: string, dir = outDir) => readFileSync(join(dir, path), 'utf8');
@@ -17,7 +17,7 @@ const page = (path: string, dir = outDir) => parseHTML(read(path, dir)).document
 const blogPage = (path: string) => page(path, blogOutDir);
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
-const postSlugs = ['inheritance', 'test', 'exception', 'getter_setter'];
+const postSlugs = ['language_action_gap', 'inheritance', 'test', 'exception', 'getter_setter'];
 
 describe('build output', () => {
     it('emits every route as a directory index', () => {
@@ -118,8 +118,8 @@ describe('blog, when enabled', () => {
         const doc = blogPage('blog/index.html');
         const hrefs = [...doc.querySelectorAll('.card-link')].map(a => a.getAttribute('href'));
         expect(hrefs).toEqual(postSlugs.map(slug => `/blog/${slug}/`));
-        expect(text(doc.querySelector('.card .date'))).toBe('2025-04-01');
-        expect([...doc.querySelectorAll('.card')][0].querySelectorAll('.chip')).toHaveLength(2);
+        expect(text(doc.querySelector('.card time'))).toBe('2026-12-12');
+        expect(text(doc.querySelector('.card .tags'))).toBe('robotics · safety');
     });
 
     it('renders a post with metadata, highlighting and literal punctuation', () => {

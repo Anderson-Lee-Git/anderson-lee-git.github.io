@@ -8,6 +8,8 @@ import { blogPublic } from './src/config/features.js';
  * Adds the blog routes from src/routes/ when the blog is enabled: always in
  * `astro dev`, in builds when `blogPublic` is true or SHOW_BLOG=true.
  * Exposes the result to pages as `import.meta.env.BLOG_ENABLED`.
+ * Draft posts are included only in `astro dev` or when SHOW_DRAFTS=true (used by
+ * the tests), exposed as `import.meta.env.DRAFTS_ENABLED`.
  * @returns {import('astro').AstroIntegration}
  */
 function blog() {
@@ -16,7 +18,15 @@ function blog() {
         hooks: {
             'astro:config:setup': ({ command, injectRoute, updateConfig }) => {
                 const enabled = command === 'dev' || blogPublic || process.env.SHOW_BLOG === 'true';
-                updateConfig({ vite: { define: { 'import.meta.env.BLOG_ENABLED': JSON.stringify(enabled) } } });
+                const drafts = command === 'dev' || process.env.SHOW_DRAFTS === 'true';
+                updateConfig({
+                    vite: {
+                        define: {
+                            'import.meta.env.BLOG_ENABLED': JSON.stringify(enabled),
+                            'import.meta.env.DRAFTS_ENABLED': JSON.stringify(drafts),
+                        },
+                    },
+                });
                 if (!enabled) return;
                 injectRoute({ pattern: '/blog', entrypoint: './src/routes/blog/index.astro' });
                 injectRoute({ pattern: '/blog/[slug]', entrypoint: './src/routes/blog/[slug].astro' });
