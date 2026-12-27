@@ -9,7 +9,7 @@ import publicationsData from '../src/content/publications.json';
 
 // The public site, as deployed (blog disabled unless blogPublic is true)
 const outDir = join(import.meta.dirname, '..', 'build');
-// The same site built with SHOW_BLOG=true and SHOW_DRAFTS=true, for testing the blog itself
+// The same site built with SHOW_BLOG=true and the sample posts in tests/fixtures/blog
 const blogOutDir = join(import.meta.dirname, '..', '.build-with-blog');
 
 const read = (path: string, dir = outDir) => readFileSync(join(dir, path), 'utf8');
@@ -17,7 +17,7 @@ const page = (path: string, dir = outDir) => parseHTML(read(path, dir)).document
 const blogPage = (path: string) => page(path, blogOutDir);
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
-const postSlugs = ['language_action_gap', 'inheritance', 'test', 'exception', 'getter_setter'];
+const postSlugs = ['newer', 'older'];
 
 describe('build output', () => {
     it('emits every route as a directory index', () => {
@@ -110,7 +110,7 @@ describe.skipIf(blogPublic)('blog, when not public', () => {
 
 describe('blog, when enabled', () => {
     it('adds the nav link and marks it current on posts', () => {
-        const links = [...blogPage('blog/test/index.html').querySelectorAll('nav a[aria-current="page"]')];
+        const links = [...blogPage('blog/newer/index.html').querySelectorAll('nav a[aria-current="page"]')];
         expect(new Set(links.map(a => a.getAttribute('href')))).toEqual(new Set(['/blog/']));
     });
 
@@ -118,25 +118,32 @@ describe('blog, when enabled', () => {
         const doc = blogPage('blog/index.html');
         const hrefs = [...doc.querySelectorAll('.card-link')].map(a => a.getAttribute('href'));
         expect(hrefs).toEqual(postSlugs.map(slug => `/blog/${slug}/`));
-        expect(text(doc.querySelector('.card time'))).toBe('2026-12-12');
-        expect(text(doc.querySelector('.card .tags'))).toBe('robotics · safety');
+        expect(text(doc.querySelector('.card time'))).toBe('2025-02-01');
+        expect(text(doc.querySelector('.card .tags'))).toBe('sample · code');
     });
 
     it('renders a post with metadata, highlighting and literal punctuation', () => {
-        const doc = blogPage('blog/test/index.html');
-        expect(doc.title).toBe(`Test | ${site.name}`);
-        expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('An overview of testing');
-        expect([...doc.querySelectorAll('.post h1')].map(text)).toEqual(['Testing', 'Types of Testing', 'Unit Test']);
+        const doc = blogPage('blog/newer/index.html');
+        expect(doc.title).toBe(`Newer Post | ${site.name}`);
+        expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('A sample post with code');
+        expect([...doc.querySelectorAll('.post h1')].map(text)).toEqual(['First Heading']);
         expect(doc.querySelector('.post pre.language-java code .token.keyword')).not.toBeNull();
         const body = text(doc.querySelector('.post'));
-        expect(body).toContain("Let's say");
+        expect(body).toContain(`Let's say "hello" -- literally.`);
         expect(body).not.toMatch(/title:|description:/);
     });
 
     it('bundles figures referenced by posts', () => {
-        const src = blogPage('blog/exception/index.html').querySelector('.post img')?.getAttribute('src');
-        expect(src).toMatch(/^\/_astro\/exception_execution_flow\.\w+\.\w+$/);
+        const src = blogPage('blog/older/index.html').querySelector('.post img')?.getAttribute('src');
+        expect(src).toMatch(/^\/_astro\/sample\.[\w-]+\.\w+$/);
         expect(existsSync(join(blogOutDir, src!))).toBe(true);
+    });
+
+    it('leaves out drafts', () => {
+        expect(existsSync(join(blogOutDir, 'blog/unfinished'))).toBe(false);
+        for (const path of ['rss.xml', 'blog/index.html', 'sitemap-0.xml']) {
+            expect(read(path, blogOutDir), path).not.toMatch(/unfinished/i);
+        }
     });
 
     it('publishes an RSS feed with every post', () => {

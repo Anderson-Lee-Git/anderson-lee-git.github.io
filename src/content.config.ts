@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
     // Load no posts while the blog is disabled, so their images aren't published either.
-    loader: glob({ pattern: import.meta.env.BLOG_ENABLED ? '*.md' : [], base: './src/content/blog' }),
+    loader: glob({ pattern: import.meta.env.BLOG_ENABLED ? '*.md' : [], base: import.meta.env.BLOG_DIR }),
     schema: z.object({
         title: z.string(),
         date: z.coerce.date(),

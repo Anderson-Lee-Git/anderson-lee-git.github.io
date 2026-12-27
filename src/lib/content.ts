@@ -1,8 +1,8 @@
 import { getCollection } from 'astro:content';
 
-/** Blog posts, newest first. Drafts are left out unless DRAFTS_ENABLED. */
+/** Published blog posts, newest first. */
 export async function getBlogPosts() {
-    const posts = await getCollection('blog', ({ data }) => import.meta.env.DRAFTS_ENABLED || !data.draft);
+    const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
     return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
 }
 

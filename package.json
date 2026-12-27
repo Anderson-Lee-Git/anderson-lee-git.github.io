@@ -14,7 +14,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
-    "test": "astro build && SHOW_BLOG=true SHOW_DRAFTS=true astro build --outDir .build-with-blog && vitest run"
+    "test": "astro build && SHOW_BLOG=true BLOG_DIR=./tests/fixtures/blog astro build --outDir .build-with-blog && vitest run"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.2",
